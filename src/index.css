@@ -1,0 +1,51 @@
+@import "tailwindcss";
+a{
+    text-decoration: none !important;
+    color: inherit !important;
+}
+
+main{
+  background: #ecfdf5 !important;
+}
+
+/* Target Chrome, Safari, Edge, and Opera */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Target Firefox */
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+@theme {
+  --animate-marquee: marquee 5s linear infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+
+    to {
+      transform: translateX(-100%);
+    }
+  }
+}
+
+@theme {
+  --animate-page-up: page-up 0.7s ease-out both;
+
+  @keyframes page-up {
+    from {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
