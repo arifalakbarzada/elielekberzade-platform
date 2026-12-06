@@ -13,7 +13,7 @@ Learning platform for a logic teacher: students take timed online exams, watch v
 | Frontend | React 19, Vite, Tailwind CSS 4, Redux Toolkit, React Router, Chart.js, dnd-kit, react-pdf |
 | Backend | Node.js, Express 5, MongoDB (Mongoose), JWT, bcrypt, Helmet |
 | Storage / mail | Cloudflare R2 (S3-compatible) with signed URLs, transactional email |
-| Hosting | Hetzner (backend), Vercel (frontend) |
+| Hosting | Hetzner VPS: nginx (static frontend + API reverse proxy), PM2, Let's Encrypt; DNS on Cloudflare |
 
 ## Features
 

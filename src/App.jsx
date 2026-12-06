@@ -1,4 +1,6 @@
 import React, {
+  lazy,
+  Suspense,
   useEffect,
   useState
 } from "react";
@@ -18,10 +20,10 @@ import Layout from "./layout";
 import StudentLayout from "./layout/studentLayout";
 
 import ShowPDFsAndVideos from "./pages/user";
-import AddNewPDF from "./pages/admin/addNewPDF";
+const AddNewPDF = lazy(() => import("./pages/admin/addNewPDF"));
 import Register from "./pages/user/register";
-import EditPage from "./pages/admin/editCurrentPDFs";
-import EditUsers from "./pages/admin/editUsers/index.jsx";
+const EditPage = lazy(() => import("./pages/admin/editCurrentPDFs"));
+const EditUsers = lazy(() => import("./pages/admin/editUsers/index.jsx"));
 import Login from "./pages/login";
 
 import {
@@ -40,31 +42,31 @@ import ExamResult from "./pages/user/components/examResult/index.jsx";
 
 import ExamResults from "./pages/user/examResults/index.jsx";
 
-import CreateExam from "./pages/admin/createExam/index.jsx";
+const CreateExam = lazy(() => import("./pages/admin/createExam/index.jsx"));
 
-import AdminExams from "./pages/admin/showExamsAdmin/index.jsx";
+const AdminExams = lazy(() => import("./pages/admin/showExamsAdmin/index.jsx"));
 
-import QuestionManager from "./pages/admin/questionManager/index.jsx";
+const QuestionManager = lazy(() => import("./pages/admin/questionManager/index.jsx"));
 
-import EditExam from "./pages/admin/editExams/index.jsx";
+const EditExam = lazy(() => import("./pages/admin/editExams/index.jsx"));
 
-import UserStatus from "./pages/admin/statusPanel/index.jsx";
+const UserStatus = lazy(() => import("./pages/admin/statusPanel/index.jsx"));
 
 import ShowVideos from "./pages/user/videos/index.jsx";
 
 import StudentMain from "./pages/user/main/index.jsx";
 
-import PdfOrder from "./pages/admin/pdfOrder/index.jsx";
+const PdfOrder = lazy(() => import("./pages/admin/pdfOrder/index.jsx"));
 
-import AdminNewVideo from "./pages/admin/adminNewVideo/index.jsx";
+const AdminNewVideo = lazy(() => import("./pages/admin/adminNewVideo/index.jsx"));
 
-import AdminVideoOrder from "./pages/admin/adminVideoOrder/index.jsx";
+const AdminVideoOrder = lazy(() => import("./pages/admin/adminVideoOrder/index.jsx"));
 
-import AdminVideoEdit from "./pages/admin/adminEdiTVideos/index.jsx";
+const AdminVideoEdit = lazy(() => import("./pages/admin/adminEdiTVideos/index.jsx"));
 
 import VideoPlayer from "./pages/user/components/videoPlayer/index.jsx";
 
-import EditQuestion from "./pages/admin/editQuestion/index.jsx";
+const EditQuestion = lazy(() => import("./pages/admin/editQuestion/index.jsx"));
 
 
 // ======================================
@@ -77,7 +79,29 @@ import Leaderboard from "./pages/user/leaderboard/index.jsx";
 import Profile from "./pages/user/profile/index.jsx";
 import ExamsOverview from "./pages/user/examOverview/index.jsx";
 import About from "./pages/user/about/index.jsx";
-import AdminExamOrder from "./pages/admin/adminExams/index.jsx";
+const AdminExamOrder = lazy(() => import("./pages/admin/adminExams/index.jsx"));
+
+
+// Admin səhifələri yalnız admin daxil olanda yüklənir.
+// Tələbə və qonaqlar bu kodu ümumiyyətlə endirmir.
+function PageLoader() {
+  return (
+    <div className="d-flex justify-content-center align-items-center vh-100">
+
+        <div
+          className="spinner-border"
+          role="status"
+        >
+
+          <span className="visually-hidden">
+            Loading...
+          </span>
+
+        </div>
+
+      </div>
+  );
+}
 
 
 function App() {
@@ -215,6 +239,7 @@ function App() {
 
 
   return (
+    <Suspense fallback={<PageLoader />}>
     <Routes>
 
       {/* =====================================
@@ -601,6 +626,7 @@ function App() {
         )}
 
     </Routes>
+    </Suspense>
   );
 }
 

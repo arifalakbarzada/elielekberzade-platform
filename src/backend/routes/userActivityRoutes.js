@@ -11,6 +11,9 @@ import {
 import verifyToken
     from "../middleware/authMiddleWare.js";
 
+import roleMiddleware
+    from "../middleware/roleMiddleware.js";
+
 
 const router =
     express.Router();
@@ -33,6 +36,7 @@ router.post(
 router.get(
     "/stats",
     verifyToken,
+    roleMiddleware("admin"),
     getUserActivityStats
 );
 
