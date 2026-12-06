@@ -16,6 +16,9 @@ const HEARTBEAT_INTERVAL_SECONDS = 30;
 
 const MAX_HEARTBEAT_GAP_SECONDS = 60;
 
+// Son heartbeat-dən bu müddət keçməyibsə istifadəçi "online" sayılır.
+const HEARTBEAT_TIMEOUT = 90 * 1000;
+
 
 /*
     POST /api/activity/heartbeat
@@ -722,10 +725,6 @@ export const getMyActivityStats = async (
             lastActivity
                 ?.lastActiveAt ||
             null;
-
-
-        const HEARTBEAT_TIMEOUT =
-            90 * 1000;
 
 
         const isOnline =

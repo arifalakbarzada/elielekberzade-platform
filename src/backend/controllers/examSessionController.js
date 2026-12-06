@@ -22,6 +22,11 @@ import {
 } from "../utils/examScoring.js";
 
 
+// Avtomatik göndərmə son saniyədə edilir. Şəbəkə gecikməsi və
+// cihaz saatı fərqinə görə gec çatan göndərişlər 0 bal almasın deyə
+// submit zamanı qısa güzəşt müddəti tanınır.
+const SUBMIT_GRACE_MS = 30 * 1000;
+
 const generateToken = () => {
     return crypto
         .randomBytes(32)
@@ -1681,7 +1686,10 @@ export const getExamQuestions = async (
                         session.startedAt,
 
                     expiresAt:
-                        session.expiresAt
+                        session.expiresAt,
+
+                    serverNow:
+                        new Date()
                 },
 
                 questions:
@@ -1833,10 +1841,11 @@ export const submitExam = async (
 
         if (
             session.expiresAt &&
-            now >=
+            now.getTime() >=
             new Date(
                 session.expiresAt
-            )
+            ).getTime() +
+            SUBMIT_GRACE_MS
         ) {
             session.status =
                 "expired";
@@ -1866,10 +1875,11 @@ export const submitExam = async (
 
         if (
             session.examId.deadline &&
-            now >=
+            now.getTime() >=
             new Date(
                 session.examId.deadline
-            )
+            ).getTime() +
+            SUBMIT_GRACE_MS
         ) {
             session.status =
                 "expired";
